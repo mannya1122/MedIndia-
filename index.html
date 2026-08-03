@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraCare India | Premier Medical Travel & Concierge Care</title>
+    <meta name="description" content="End-to-end medical tourism in India. JCI & NABH accredited hospitals, world-class doctors, 70% cost savings, complete travel & visa concierge.">
+    <meta name="keywords" content="medical tourism India, surgery in India, affordable hospital India, cardiology India, orthopedics Delhi, foreign patient care">
+    <meta property="og:title" content="AuraCare India - World-Class Healthcare Concierge">
+    <meta property="og:description" content="Get expert medical treatment in India with zero stress. Full assistance from visa to recovery.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" defer></script>
+
+    <style>
+        /* ==========================================================================
+           AURACARE INDIA - MASTER DESIGN SYSTEM
+           ========================================================================== */
+
+        :root {
+            /* Brand Colors */
+            --primary-dark: #0a192f;
+            --primary-blue: #0f4c81;
+            --teal-accent: #00a896;
+            --teal-light: #e6f7f5;
+            --mint-hover: #02c39a;
+            --amber-warm: #f4a261;
+            --danger-red: #e63946;
+
+            /* Neutral Shades */
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-light: #94a3b8;
+            --bg-light: #f8fafc;
+            --bg-surface: #ffffff;
+            --border-color: #e2e8f0;
+
+            /* Elevation & Shadows */
+            --shadow-sm: 0 2px 8px rgba(15, 76, 129, 0.06);
+            --shadow-md: 0 8px 24px rgba(15, 76, 129, 0.08);
+            --shadow-lg: 0 16px 32px rgba(15, 76, 129, 0.12);
+            --shadow-glow: 0 0 20px rgba(0, 168, 150, 0.3);
+
+            /* Radius & Transitions */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Layout */
+            --container-max: 1240px;
+            --header-height: 80px;
+        }
+
+        /* --- Base Reset & Typography --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, .serif-heading {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--primary-dark);
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--teal-accent);
+            outline-offset: 2px;
+        }
+
+        /* RTL Layout Support */
+        [dir="rtl"] {
+            direction: rtl;
+            text-align: right;
+        }
+
+        [dir="rtl"] .top-info, 
+        [dir="rtl"] .nav-menu, 
+        [dir="rtl"] .patient-info {
+            flex-direction: row-reverse;
+        }
+
+        /* --- Layout Container & Scrollbar --- */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        .section-padding {
+            padding: 90px 0;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: var(--radius-full);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--teal-accent);
+        }
+
+        /* --- Top Bar & Sticky Header --- */
+        .top-bar {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.85rem;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-info {
+            display: flex;
+            gap: 20px;
+        }
+
+        .top-info-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lang-select {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            cursor: pointer;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .lang-select:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .lang-select option {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        header {
+            background: var(--bg-surface);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow-md);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--header-height);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--teal-accent), var(--primary-blue));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            position: relative;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--teal-accent);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--teal-accent);
+            border-radius: var(--radius-full);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+            padding: 8px;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            outline: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--teal-accent);
+            color: var(--bg-surface);
+            box-shadow: 0 4px 14px rgba(0, 168, 150, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--mint-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 168, 150, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1eb954;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+        }
+
+        /* --- Page Router Views --- */
+        .page-view {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .page-view.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.92), rgba(15, 76, 129, 0.88)), 
+                        url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: white;
+            padding: 90px 0 110px 0;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 168, 150, 0.25);
+            border: 1px solid var(--teal-accent);
+            color: #80e6da;
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: clamp(2.2rem, 5vw, 3.2rem);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 32px;
+            max-width: 90%;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* --- Quick Consult Card & Forms --- */
+        .quick-consult-card {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        .form-control:focus {
+            border-color: var(--teal-accent);
+            outline: none;
+            background: var(--bg-surface);
+            box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.15);
+        }
+
+        /* --- Dropzone / File Upload --- */
+        .dropzone {
+            border: 2px dashed var(--border-color);
+            padding: 24px;
+            text-align: center;
+            border-radius: var(--radius-sm);
+            background: var(--bg-light);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--teal-accent);
+            background: var(--teal-light);
+        }
+
+        .file-preview {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-surface);
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--teal-accent);
+            margin-top: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--teal-accent);
+        }
+
+        .file-preview i {
+            cursor: pointer;
+            color: var(--danger-red);
+        }
+
+        /* --- Trust Bar --- */
+        .trust-bar {
+            background: var(--bg-surface);
+            padding: 30px;
+            border-bottom: 1px solid var(--border-color);
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        .trust-flex {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .trust-stat h4 {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            font-weight: 800;
+        }
+
+        .trust-stat p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .accreditations {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .badge-pill {
+            background: var(--teal-light);
+            color: var(--teal-accent);
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px dashed var(--teal-accent);
+        }
+
+        /* --- Section Headers --- */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-subtitle {
+            color: var(--teal-accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* --- Process Grid --- */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .process-card {
+            background: var(--bg-surface);
+            padding: 32px 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .process-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--teal-accent);
+        }
+
+        .process-num {
+            width: 44px;
+            height: 44px;
+            background: var(--teal-light);
+            color: var(--teal-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- Cards & Specialty Grid --- */
+        .specialty-grid, .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .specialty-card, .card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .specialty-card:hover, .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+            border-color: var(--teal-accent);
+        }
+
+        .specialty-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: var(--teal-light);
+            color: var(--teal-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .specialty-meta {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            display: flex;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 200px;
+            margin: -30px -30px 20px -30px;
+            overflow: hidden;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(10, 25, 47, 0.85);
+            color: white;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            backdrop-filter: blur(4px);
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .tag {
+            background: var(--bg-light);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* --- Cost Calculator Box --- */
+        .calculator-box {
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .calc-result-card {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            color: white;
+            padding: 36px 28px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            position: relative;
+        }
+
+        .calc-price {
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--teal-accent);
+            margin: 16px 0;
+        }
+
+        .savings-badge {
+            background: rgba(2, 195, 154, 0.2);
+            color: #80e6da;
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- Timeline Journey --- */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: var(--border-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+            width: 50%;
+            padding: 0 30px;
+        }
+
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; text-align: left; }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--teal-accent);
+            border: 4px solid white;
+            border-radius: 50%;
+            position: absolute;
+            top: 5px;
+            box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.2);
+        }
+
+        .timeline-item.left .timeline-dot { right: -10px; }
+        .timeline-item.right .timeline-dot { left: -10px; }
+
+        .timeline-content {
+            background: var(--bg-surface);
+            padding: 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        /* --- FAQ Accordion --- */
+        .faq-accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-surface);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            margin-bottom: 14px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-header {
+            padding: 20px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-header:hover { color: var(--teal-accent); }
+
+        .faq-icon { transition: transform 0.3s ease; }
+
+        .faq-content-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease-out;
+        }
+
+        .faq-body {
+            overflow: hidden;
+            padding: 0 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active { border-color: var(--teal-accent); }
+        .faq-item.active .faq-content-wrapper {
+            grid-template-rows: 1fr;
+            padding-bottom: 20px;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+            color: var(--teal-accent);
+        }
+
+        /* --- Testimonials --- */
+        .testimonial-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .patient-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* --- Toast Notifications --- */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--primary-dark);
+            color: white;
+            padding: 14px 20px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            pointer-events: auto;
+            animation: slideInLeft 0.3s ease forwards;
+            border-left: 4px solid var(--teal-accent);
+        }
+
+        .toast.error { border-left-color: var(--danger-red); }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* --- Interactive WhatsApp Floating Widget --- */
+        .whatsapp-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+        }
+
+        .whatsapp-btn {
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .whatsapp-btn:hover { transform: scale(1.08); }
+
+        .whatsapp-popup {
+            position: absolute;
+            bottom: 75px;
+            right: 0;
+            width: 320px;
+            background: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: none;
+        }
+
+        .whatsapp-popup.active { display: block; }
+
+        .wa-header {
+            background: #075e54;
+            color: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .wa-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .wa-body {
+            padding: 16px;
+            background: #efeae2;
+            min-height: 120px;
+        }
+
+        .wa-bubble {
+            background: white;
+            padding: 10px 14px;
+            border-radius: 0 12px 12px 12px;
+            font-size: 0.85rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            color: var(--text-main);
+        }
+
+        .wa-footer {
+            padding: 12px;
+            background: white;
+            display: flex;
+            gap: 8px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 80px 0 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--teal-accent); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        /* --- Responsive Queries --- */
+        @media (max-width: 992px) {
+            .hero-grid, .calc-grid, .footer-grid { grid-template-columns: 1fr; }
+
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 0; }
+            .timeline-item.left, .timeline-item.right { left: 0; text-align: left; }
+            .timeline-item.left .timeline-dot, .timeline-item.right .timeline-dot { left: 10px; }
+
+            .nav-menu {
+                position: fixed;
+                top: var(--header-height);
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - var(--header-height));
+                background: var(--bg-surface);
+                flex-direction: column;
+                padding: 40px;
+                transition: var(--transition);
+                box-shadow: var(--shadow-md);
+                align-items: flex-start;
+            }
+
+            .nav-menu.active { left: 0; }
+            .mobile-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-info">
+                <span class="top-info-item"><i class="fas fa-shield-halved"></i> JCI & NABH Partner Network</span>
+                <span class="top-info-item"><i class="fas fa-headset"></i> 24/7 International Desk: +91 98765 43210</span>
+            </div>
+            <div>
+                <select class="lang-select" aria-label="Select Language">
+                    <option value="en">English</option>
+                    <option value="ar">العربية (Arabic)</option>
+                    <option value="ru">Русский (Russian)</option>
+                    <option value="fr">Français (French)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container navbar">
+            <div class="logo" onclick="switchView('home')">
+                <div class="logo-icon"><i class="fas fa-heart-pulse"></i></div>
+                <span>AuraCare <span style="color:var(--teal-accent)">India</span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a class="nav-link active" onclick="switchView('home')">Home</a></li>
+                <li><a class="nav-link" onclick="switchView('about')">About Us</a></li>
+                <li><a class="nav-link" onclick="switchView('treatments')">Specialties</a></li>
+                <li><a class="nav-link" onclick="switchView('hospitals')">Hospitals & Doctors</a></li>
+                <li><a class="nav-link" onclick="switchView('journey')">Patient Journey</a></li>
+                <li><a class="nav-link" onclick="switchView('estimator')">Cost Calculator</a></li>
+                <li><a class="nav-link" onclick="switchView('faq')">FAQ</a></li>
+            </ul>
+
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <button class="btn btn-primary" onclick="switchView('contact')">Get Free Quote</button>
+                <div class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: HOMEPAGE                           -->
+    <!-- ========================================== -->
+    <main id="home" class="page-view active">
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="hero-tag"><i class="fas fa-star"></i> India's Premier Medical Tourism Facilitator</span>
+                    <h1>World-Class Treatment. Full Support. A Fraction of the Cost.</h1>
+                    <p>Skip waitlists and high medical expenses. Receive elite care at JCI-accredited hospitals in India. We handle your medical visa, airport pickup, travel, and recovery end-to-end.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="switchView('contact')"><i class="fas fa-paper-plane"></i> Request Consultation</button>
+                        <button class="btn btn-whatsapp" onclick="window.open('https://wa.me/919876543210', '_blank')"><i class="fab fa-whatsapp"></i> WhatsApp Us Now</button>
+                    </div>
+                </div>
+
+                <div class="quick-consult-card">
+                    <h3 class="serif-heading" style="font-size: 1.4rem; margin-bottom: 8px;">Free Medical Assessment</h3>
+                    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">Get doctor opinions & cost estimates within 24 hours.</p>
+                    <form onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="hero-name">Full Name *</label>
+                            <input type="text" id="hero-name" class="form-control" placeholder="e.g. Ahmed Al-Mansoor" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hero-country">Your Country *</label>
+                            <select id="hero-country" class="form-control" required>
+                                <option value="">Select Country</option>
+                                <option>United Arab Emirates</option>
+                                <option>Saudi Arabia</option>
+                                <option>Oman / Kuwait / Qatar</option>
+                                <option>Nigeria / Kenya / Tanzania</option>
+                                <option>Uzbekistan / Kazakhstan</option>
+                                <option>United Kingdom / USA</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="hero-dept">Medical Specialty Required *</label>
+                            <select id="hero-dept" class="form-control" required>
+                                <option value="">Select Specialty</option>
+                                <option>Cardiology / Heart Surgery</option>
+                                <option>Orthopedics / Knee Replacement</option>
+                                <option>Oncology / Cancer Care</option>
+                                <option>IVF & Fertility Care</option>
+                                <option>Neuro & Spine Surgery</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit & Request Opinion</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Bar -->
+        <div class="container">
+            <div class="trust-bar">
+                <div class="trust-flex">
+                    <div class="trust-stat">
+                        <h4>12,500+</h4>
+                        <p>Foreign Patients Treated</p>
+                    </div>
+                    <div class="trust-stat">
+                        <h4>45+</h4>
+                        <p>JCI & NABH Hospitals</p>
+                    </div>
+                    <div class="trust-stat">
+                        <h4>70% Avg.</h4>
+                        <p>Savings vs Western Care</p>
+                    </div>
+                    <div class="accreditations">
+                        <span class="badge-pill"><i class="fas fa-certificate"></i> JCI Accredited</span>
+                        <span class="badge-pill"><i class="fas fa-award"></i> NABH Certified</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Seamless Journey</span>
+                    <h2>How Your Treatment Journey Works</h2>
+                    <p>We eliminate anxiety. You focus entirely on health; our concierge handles everything else.</p>
+                </div>
+
+                <div class="process-grid">
+                    <div class="process-card">
+                        <div class="process-num">01</div>
+                        <h4>Free Inquiry & Reports</h4>
+                        <p>Send your medical reports and symptoms online through our secure portal or WhatsApp.</p>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-num">02</div>
+                        <h4>Opinion & Quote</h4>
+                        <p>Top Indian specialists review your case and provide medical options with transparent pricing in 24 hours.</p>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-num">03</div>
+                        <h4>Visa & Flight Plan</h4>
+                        <p>We issue your Official Medical Visa Invitation letter and assist with flights and hotel arrangements.</p>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-num">04</div>
+                        <h4>Treatment & Care</h4>
+                        <p>VIP airport greeting, personal interpreter, priority hospital admission, and expert surgery.</p>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-num">05</div>
+                        <h4>Recovery & Return</h4>
+                        <p>Post-op recuperation support, fit-to-fly clearance, and continuous remote follow-ups back home.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Cards -->
+        <section class="section-padding" style="background: var(--bg-surface);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Patient Stories</span>
+                    <h2>Trusted by International Families</h2>
+                    <p>See why foreign patients trust AuraCare India for critical medical procedures.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="testimonial-card">
+                        <div class="patient-info">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Tariq Mansoor" class="patient-avatar">
+                            <div>
+                                <h4 style="font-size:1.1rem;">Tariq Mansoor 🇦🇪</h4>
+                                <p style="font-size:0.8rem; color:var(--text-muted)">UAE • Cardiac Bypass Surgery</p>
+                            </div>
+                        </div>
+                        <p style="font-size:0.92rem; color:var(--text-main); font-style:italic;">"I needed complex bypass surgery. AuraCare arranged everything — visas were approved in 48 hours, and Dr. Sharma in Delhi was outstanding. We saved over $60,000 compared to quotes in Europe!"</p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="patient-info">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80" alt="Amina" class="patient-avatar">
+                            <div>
+                                <h4 style="font-size:1.1rem;">Amina & Family 🇰🇪</h4>
+                                <p style="font-size:0.8rem; color:var(--text-muted)">Kenya • Knee Replacement</p>
+                            </div>
+                        </div>
+                        <p style="font-size:0.92rem; color:var(--text-main); font-style:italic;">"My mother could barely walk due to arthritis. AuraCare provided an interpreter, handled hospital admissions, and booked an apartment for 3 weeks. She is now completely pain-free!"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: ABOUT US                           -->
+    <!-- ========================================== -->
+    <main id="about" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Who We Are</span>
+                    <h2>Your Compassionate Partner in Global Healthcare</h2>
+                    <p>AuraCare India was founded to eliminate international healthcare borders, giving foreign patients transparent, affordable, and stress-free medical access.</p>
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items:center;">
+                    <div>
+                        <h3 class="serif-heading" style="font-size:1.8rem; margin-bottom: 16px;">Why Choose India for Medical Care?</h3>
+                        <p style="margin-bottom:16px; color:var(--text-muted)">India combines JCI-accredited technology, US/UK-trained surgeons, zero wait times, and costs up to 80% lower than Western nations.</p>
+                        <p style="color:var(--text-muted)">At AuraCare, we ensure you never feel lost in a foreign country. From native-speaking case managers to hospital bedside support, we protect your peace of mind.</p>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80" alt="Medical Team" style="width:100%; border-radius: var(--radius-md); box-shadow: var(--shadow-md);">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: TREATMENTS / SPECIALTIES           -->
+    <!-- ========================================== -->
+    <main id="treatments" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Excellence in Surgery</span>
+                    <h2>Featured Medical Procedures</h2>
+                    <p>Explore world-class procedures performed by top surgeons in JCI-accredited hospitals.</p>
+                </div>
+
+                <div class="specialty-grid">
+                    <div class="specialty-card">
+                        <div>
+                            <div class="specialty-icon"><i class="fas fa-heartbeat"></i></div>
+                            <h3>Coronary Artery Bypass (CABG)</h3>
+                            <p>Beating-heart minimally invasive bypass surgery for rapid recovery and minimal scarring.</p>
+                            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;"><i class="fas fa-clock"></i> Hospital Stay: 7 Days</p>
+                        </div>
+                        <div class="specialty-meta">
+                            <span>Cost: $5,000 - $7,500</span>
+                        </div>
+                    </div>
+
+                    <div class="specialty-card">
+                        <div>
+                            <div class="specialty-icon"><i class="fas fa-bone"></i></div>
+                            <h3>Robotic Knee Replacement</h3>
+                            <p>Sub-millimeter precise robotic joint replacements offering natural movement and minimal pain.</p>
+                            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;"><i class="fas fa-clock"></i> Hospital Stay: 4 Days</p>
+                        </div>
+                        <div class="specialty-meta">
+                            <span>Cost: $4,000 - $6,000</span>
+                        </div>
+                    </div>
+
+                    <div class="specialty-card">
+                        <div>
+                            <div class="specialty-icon"><i class="fas fa-dna"></i></div>
+                            <h3>Organ Transplants (Kidney / Liver)</h3>
+                            <p>Full legal compliance assistance and high-success living donor transplant procedures.</p>
+                            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;"><i class="fas fa-clock"></i> Hospital Stay: 14 Days</p>
+                        </div>
+                        <div class="specialty-meta">
+                            <span>Cost: $13,000 - $22,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 4: HOSPITALS & DOCTORS                -->
+    <!-- ========================================== -->
+    <main id="hospitals" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Our Partner Network</span>
+                    <h2>Accredited Hospitals & Doctors</h2>
+                    <p>We work exclusively with JCI and NABH accredited institutions in major Indian metros.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=600&q=80" alt="Fortis Escorts" class="card-img">
+                            <span class="card-badge">JCI & NABH</span>
+                        </div>
+                        <h3>Fortis Healthcare Network</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin: 6px 0;"><i class="fas fa-location-dot"></i> New Delhi & Gurgaon, India</p>
+                        <p style="font-size:0.88rem; color:var(--text-muted)">1,000+ beds, robotic oncology, and bone marrow transplants.</p>
+                        <div class="card-tags">
+                            <span class="tag">Cardiology</span>
+                            <span class="tag">Transplants</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Dr. Sharma" class="card-img">
+                            <span class="card-badge">32+ Yrs Exp</span>
+                        </div>
+                        <h3>Dr. A. K. Sharma</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin: 6px 0;"><i class="fas fa-user-md"></i> Chief Cardiac Surgeon</p>
+                        <p style="font-size:0.88rem; color:var(--text-muted)">FRCS (UK), Royal College of Surgeons. Performed over 15,000 cardiac procedures.</p>
+                        <div class="card-tags">
+                            <span class="tag">Bypass Surgery</span>
+                            <span class="tag">Valve Repair</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 5: PATIENT JOURNEY                    -->
+    <!-- ========================================== -->
+    <main id="journey" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Step-by-Step Experience</span>
+                    <h2>End-to-End Concierge Journey</h2>
+                    <p>How we take care of you from your initial inquiry to your return home.</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item left">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>1. Medical Assessment</h3>
+                            <p>Send scans/reports via WhatsApp. Our specialists review your case in 24 hours.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>2. Visa Facilitation</h3>
+                            <p>We issue official hospital invitation letters to secure your e-Medical Visa in 48 hours.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item left">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>3. VIP Arrival</h3>
+                            <p>Airport meeting officer, local SIM card provision, and private transfer to your hotel.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>4. Treatment & Translator</h3>
+                            <p>Immediate admission with no waiting time and a dedicated native translator by your side.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 6: COST ESTIMATOR                     -->
+    <!-- ========================================== -->
+    <main id="estimator" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Transparent Costs</span>
+                    <h2>Interactive Cost Calculator</h2>
+                    <p>Compare treatment packages in India against US/UK prices in your currency.</p>
+                </div>
+
+                <div class="calculator-box">
+                    <div class="calc-grid">
+                        <div>
+                            <div class="form-group">
+                                <label for="calc-procedure">Select Medical Procedure</label>
+                                <select id="calc-procedure" class="form-control"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="calc-currency">Select Currency</label>
+                                <select id="calc-currency" class="form-control"></select>
+                            </div>
+                            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:12px;">* Includes surgeon fees, hospital stay, nursing, and airport pick-up.</p>
+                        </div>
+
+                        <div class="calc-result-card">
+                            <h4 style="color:white; font-size:1.1rem;">Estimated Package Cost in India</h4>
+                            <div class="calc-price" id="calc-price-display">$5,500</div>
+                            <div class="savings-badge" id="calc-savings-display">Save 95% vs Western Care</div>
+                            <p style="font-size:0.85rem; opacity:0.85; margin-bottom: 20px;">Western Average: <span id="calc-us-price">$120,000</span></p>
+                            <button class="btn btn-primary" onclick="switchView('contact')" style="width:100%;">Lock In This Estimate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 7: FAQ                                -->
+    <!-- ========================================== -->
+    <main id="faq" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Common Questions</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Everything you need to know about medical travel to India.</p>
+                </div>
+
+                <div class="faq-accordion">
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-header">
+                            <span>How do I get an Indian Medical Visa?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-content-wrapper">
+                            <div class="faq-body">
+                                AuraCare provides an official Medical Visa Invitation Letter from our partner JCI hospital. You can apply online for an Indian e-Medical Visa, typically approved within 24–72 hours.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-header">
+                            <span>Are doctors fluent in English or Arabic?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-content-wrapper">
+                            <div class="faq-body">
+                                All doctors speak fluent English. Additionally, AuraCare assigns a dedicated native-speaking interpreter (Arabic, Russian, French, Kiswahili) to assist you during all medical visits.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-header">
+                            <span>How do I pay for my medical treatment safely?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-content-wrapper">
+                            <div class="faq-body">
+                                You pay directly to the hospital billing desk upon arrival via credit card, wire transfer, or cash. AuraCare never requests advance full payments before consultation.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VIEW 8: CONTACT / INQUIRY                  -->
+    <!-- ========================================== -->
+    <main id="contact" class="page-view">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Start Healing</span>
+                    <h2>Get Your Free Consultation</h2>
+                    <p>Upload medical reports or describe your condition for a response within 4 hours.</p>
+                </div>
+
+                <div style="max-width: 750px; margin: 0 auto; background: var(--bg-surface); padding: 40px; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); border: 1px solid var(--border-color);">
+                    <form onsubmit="handleFormSubmit(event)">
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="contact-name">Full Name *</label>
+                                <input type="text" id="contact-name" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email Address *</label>
+                                <input type="email" id="contact-email" class="form-control" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="contact-phone">WhatsApp Number *</label>
+                                <input type="tel" id="contact-phone" class="form-control" placeholder="+971 50 123 4567" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-country">Country of Residence *</label>
+                                <input type="text" id="contact-country" class="form-control" placeholder="e.g. Kenya / UAE" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-condition">Medical Problem / Treatment Required *</label>
+                            <textarea id="contact-condition" class="form-control" rows="4" placeholder="Describe symptoms or treatment needed..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Attach Medical Reports / MRI (PDF, JPG, PNG)</label>
+                            <div class="dropzone" id="dropzone">
+                                <i class="fas fa-cloud-arrow-up" style="font-size:2rem; color:var(--teal-accent); margin-bottom: 8px;"></i>
+                                <p style="font-size:0.9rem; color:var(--text-muted)">Click or drag medical reports here</p>
+                                <input type="file" id="file-input" style="display: none">
+                                <div id="file-name"></div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 10px;">Submit Consultation Request</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="color:white; margin-bottom:20px;">
+                        <div class="logo-icon"><i class="fas fa-heart-pulse"></i></div>
+                        <span>AuraCare <span style="color:var(--teal-accent)">India</span></span>
+                    </div>
+                    <p style="font-size:0.9rem; line-height:1.7; color: rgba(255,255,255,0.7);">
+                        AuraCare India is a certified medical travel facilitator providing foreign patients direct access to elite JCI-accredited hospitals across India.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="switchView('about')">About Us</a></li>
+                        <li><a href="#" onclick="switchView('treatments')">Specialties</a></li>
+                        <li><a href="#" onclick="switchView('hospitals')">Hospitals & Doctors</a></li>
+                        <li><a href="#" onclick="switchView('estimator')">Cost Calculator</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Specialties</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="switchView('treatments')">Cardiology</a></li>
+                        <li><a href="#" onclick="switchView('treatments')">Orthopedics</a></li>
+                        <li><a href="#" onclick="switchView('treatments')">Oncology</a></li>
+                        <li><a href="#" onclick="switchView('treatments')">IVF & Fertility</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>International Helpdesk</h4>
+                    <p style="font-size:0.9rem; margin-bottom: 8px;"><i class="fas fa-location-dot"></i> DLF Cyber City, Tower B, Gurgaon, India</p>
+                    <p style="font-size:0.9rem; margin-bottom: 8px;"><i class="fas fa-envelope"></i> care@auracareindia.com</p>
+                    <p style="font-size:0.9rem;"><i class="fab fa-whatsapp"></i> +91 98765 43210</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 AuraCare Medical Tourism Pvt Ltd. All Rights Reserved.</p>
+                <p style="color: rgba(255,255,255,0.5);">Privacy Policy | Medical Disclaimer</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- EMBEDDED JAVASCRIPT ENGINE                 -->
+    <!-- ========================================== -->
+    <script>
+        'use strict';
+
+        // --- App State ---
+        const AppState = {
+            activeView: 'home',
+            selectedCurrency: 'USD',
+            selectedProcedure: 'cabg',
+            uploadedFiles: []
+        };
+
+        // --- Dataset Definitions ---
+        const CurrencyDatabase = {
+            USD: { symbol: '$', rate: 1, label: 'USD ($)' },
+            EUR: { symbol: '€', rate: 0.92, label: 'EUR (€)' },
+            GBP: { symbol: '£', rate: 0.79, label: 'GBP (£)' },
+            AED: { symbol: 'AED ', rate: 3.67, label: 'AED (Dirham)' },
+            SAR: { symbol: 'SAR ', rate: 3.75, label: 'SAR (Riyal)' },
+            NGN: { symbol: '₦', rate: 1450, label: 'NGN (Naira)' },
+            KZT: { symbol: '₸', rate: 450, label: 'KZT (Tenge)' }
+        };
+
+        const ProcedureDatabase = {
+            cabg: { name: 'Coronary Artery Bypass (CABG)', IndiaUSD: 5500, WestUSD: 120000 },
+            knee: { name: 'Robotic Knee Replacement', IndiaUSD: 4200, WestUSD: 45000 },
+            hip: { name: 'Total Hip Replacement', IndiaUSD: 4800, WestUSD: 50000 },
+            ivf: { name: 'IVF Fertility Cycle (ICSI)', IndiaUSD: 3000, WestUSD: 18000 },
+            dental: { name: 'Full Mouth Dental Implants', IndiaUSD: 2500, WestUSD: 22000 },
+            spine: { name: 'Spinal Fusion Surgery', IndiaUSD: 6000, WestUSD: 85000 }
+        };
+
+        // --- App Initializer ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initRouter();
+            initHeaderScroll();
+            initCostCalculator();
+            initFileDropzone();
+            initWhatsAppWidget();
+            initLanguageSelector();
+            initMobileToggle();
+        });
+
+        // --- View Router ---
+        function initRouter() {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && document.getElementById(hash)) switchView(hash, false);
+
+            window.addEventListener('popstate', () => {
+                const route = window.location.hash.replace('#', '') || 'home';
+                switchView(route, false);
+            });
+        }
+
+        function switchView(viewId, updateHistory = true) {
+            const targetView = document.getElementById(viewId);
+            if (!targetView) return;
+
+            document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+            targetView.classList.add('active');
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick')?.includes(viewId)) link.classList.add('active');
+            });
+
+            document.getElementById('navMenu')?.classList.remove('active');
+            AppState.activeView = viewId;
+            if (updateHistory) history.pushState(null, '', `#${viewId}`);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Header & Navigation ---
+        function initHeaderScroll() {
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 30) header?.classList.add('scrolled');
+                else header?.classList.remove('scrolled');
+            });
+        }
+
+        function initMobileToggle() {
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navMenu = document.getElementById('navMenu');
+            mobileToggle?.addEventListener('click', () => navMenu?.classList.toggle('active'));
+        }
+
+        // --- FAQ Accordion ---
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+        }
+
+        // --- Cost Calculator ---
+        function initCostCalculator() {
+            const procSelect = document.getElementById('calc-procedure');
+            const currSelect = document.getElementById('calc-currency');
+            if (!procSelect || !currSelect) return;
+
+            procSelect.innerHTML = Object.keys(ProcedureDatabase)
+                .map(key => `<option value="${key}">${ProcedureDatabase[key].name}</option>`).join('');
+
+            currSelect.innerHTML = Object.keys(CurrencyDatabase)
+                .map(key => `<option value="${key}">${CurrencyDatabase[key].label}</option>`).join('');
+
+            procSelect.addEventListener('change', (e) => {
+                AppState.selectedProcedure = e.target.value;
+                calculateEstimate();
+            });
+
+            currSelect.addEventListener('change', (e) => {
+                AppState.selectedCurrency = e.target.value;
+                calculateEstimate();
+            });
+
+            calculateEstimate();
+        }
+
+        function calculateEstimate() {
+            const procedure = ProcedureDatabase[AppState.selectedProcedure];
+            const currency = CurrencyDatabase[AppState.selectedCurrency];
+            if (!procedure || !currency) return;
+
+            const localIndia = Math.round(procedure.IndiaUSD * currency.rate);
+            const localWest = Math.round(procedure.WestUSD * currency.rate);
+            const savings = localWest - localIndia;
+            const savingsPercent = Math.round((savings / localWest) * 100);
+
+            const priceDisplay = document.getElementById('calc-price-display');
+            const usPriceDisplay = document.getElementById('calc-us-price');
+            const savingsDisplay = document.getElementById('calc-savings-display');
+
+            if (priceDisplay) priceDisplay.textContent = `${currency.symbol}${localIndia.toLocaleString()}`;
+            if (usPriceDisplay) usPriceDisplay.textContent = `${currency.symbol}${localWest.toLocaleString()}`;
+            if (savingsDisplay) savingsDisplay.textContent = `Save approx. ${currency.symbol}${savings.toLocaleString()} (${savingsPercent}% savings)`;
+        }
+
+        // --- Dropzone & File Upload ---
+        function initFileDropzone() {
+            const dropzone = document.getElementById('dropzone');
+            const fileInput = document.getElementById('file-input');
+            if (!dropzone || !fileInput) return;
+
+            dropzone.addEventListener('click', () => fileInput.click());
+
+            ['dragenter', 'dragover'].forEach(name => {
+                dropzone.addEventListener(name, (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+            });
+
+            ['dragleave', 'drop'].forEach(name => {
+                dropzone.addEventListener(name, (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); });
+            });
+
+            dropzone.addEventListener('drop', (e) => handleFileValidation(e.dataTransfer.files));
+            fileInput.addEventListener('change', (e) => handleFileValidation(e.target.files));
+        }
+
+        function handleFileValidation(files) {
+            if (!files || files.length === 0) return;
+            const file = files[0];
+            const validTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/jpg'];
+
+            if (!validTypes.includes(file.type)) {
+                showToast('Invalid file format. Please upload PDF, PNG, or JPG.', 'error');
+                return;
+            }
+
+            AppState.uploadedFiles = [file];
+            const fileNameContainer = document.getElementById('file-name');
+            if (fileNameContainer) {
+                fileNameContainer.innerHTML = `
+                    <div class="file-preview">
+                        <span><i class="fas fa-file-medical"></i> ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                        <i class="fas fa-times" onclick="removeUploadedFile(event)" title="Remove file"></i>
+                    </div>
+                `;
+            }
+            showToast('Medical report attached successfully!');
+        }
+
+        function removeUploadedFile(e) {
+            if (e) e.stopPropagation();
+            AppState.uploadedFiles = [];
+            const fileNameContainer = document.getElementById('file-name');
+            if (fileNameContainer) fileNameContainer.innerHTML = '';
+            showToast('File removed.');
+        }
+
+        // --- WhatsApp Concierge Widget ---
+        function initWhatsAppWidget() {
+            const widgetHtml = `
+                <div class="whatsapp-widget">
+                    <div class="whatsapp-popup" id="waPopup">
+                        <div class="wa-header">
+                            <img src="https://images.unsplash.com/photo-1594824813566-78a9dd2b757e?auto=format&fit=crop&w=100&q=80" alt="Concierge" class="wa-avatar">
+                            <div>
+                                <h5 style="margin:0; font-size:0.95rem;">AuraCare Patient Desk</h5>
+                                <span style="font-size:0.75rem; opacity:0.9;">Replies within 5 mins</span>
+                            </div>
+                        </div>
+                        <div class="wa-body">
+                            <div class="wa-bubble">
+                                Hello! 👋 Looking for medical opinions or treatment costs in India? Type your question below.
+                            </div>
+                        </div>
+                        <div class="wa-footer">
+                            <input type="text" id="waInput" class="form-control" placeholder="Ask about treatment..." style="font-size:0.85rem;" onkeypress="if(event.key==='Enter') sendWhatsAppMessage()">
+                            <button class="btn btn-whatsapp" onclick="sendWhatsAppMessage()" style="padding:10px 14px;"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                    <button class="whatsapp-btn" onclick="toggleWhatsAppPopup()" aria-label="Open WhatsApp Chat">
+                        <i class="fab fa-whatsapp"></i>
+                    </button>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', widgetHtml);
+        }
+
+        function toggleWhatsAppPopup() {
+            document.getElementById('waPopup')?.classList.toggle('active');
+        }
+
+        function sendWhatsAppMessage() {
+            const input = document.getElementById('waInput');
+            const userText = input?.value.trim() || 'Hello, I need information about medical treatment in India.';
+            window.open(`https://wa.me/919876543210?text=${encodeURIComponent(userText)}`, '_blank');
+            input.value = '';
+            toggleWhatsAppPopup();
+        }
+
+        // --- Language Switcher & RTL ---
+        function initLanguageSelector() {
+            const langSelects = document.querySelectorAll('.lang-select');
+            langSelects.forEach(select => {
+                select.addEventListener('change', (e) => {
+                    if (e.target.value === 'ar') {
+                        document.body.setAttribute('dir', 'rtl');
+                        showToast('تم تغيير اللغة إلى العربية');
+                    } else {
+                        document.body.removeAttribute('dir');
+                        showToast(`Language set to ${e.target.options[e.target.selectedIndex].text}`);
+                    }
+                });
+            });
+        }
+
+        // --- Toast System ---
+        function showToast(message, type = 'success') {
+            let container = document.getElementById('toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toast-container';
+                document.body.appendChild(container);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<i class="fas ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            showToast('Inquiry submitted! Our medical officer will contact you within 4 hours.');
+            event.target.reset();
+            removeUploadedFile();
+        }
+    </script>
+</body>
+</html>
